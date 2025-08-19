@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Bike } from "lucide-react";
+import { Bike, Menu, X, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Header() {
@@ -8,7 +8,7 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 100);
+      setIsScrolled(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll);
@@ -25,9 +25,8 @@ export default function Header() {
         top: targetPosition,
         behavior: "smooth"
       });
-      
-      setIsMenuOpen(false);
     }
+    setIsMenuOpen(false);
   };
 
   const navItems = [
@@ -36,70 +35,155 @@ export default function Header() {
     { id: "konzepte", label: "Konzepte" },
     { id: "vielfalt", label: "Vielfalt" },
     { id: "marken", label: "Marken" },
-    { id: "kompetenz", label: "Kompetenz" },
-    { id: "kinder", label: "Kinder" },
     { id: "service", label: "Service" },
     { id: "kontakt", label: "Kontakt" }
   ];
 
   return (
-    <header className={`bg-white shadow-lg sticky top-0 z-50 transition-all duration-300 ${isScrolled ? "shadow-xl" : ""}`}>
+    <header 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled 
+          ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-gray-200" 
+          : "bg-transparent"
+      }`}
+      data-testid="header"
+    >
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-4">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <div className="flex items-center space-x-3" data-testid="logo">
-            <div className="w-12 h-12 bg-falagro-blue rounded-lg flex items-center justify-center">
-              <Bike className="text-white text-xl" />
+          <button 
+            onClick={() => scrollToSection("start")}
+            className="flex items-center space-x-3 group"
+            data-testid="header-logo"
+          >
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ${
+              isScrolled 
+                ? "bg-gradient-to-br from-falagro-blue to-falagro-blue-light" 
+                : "bg-white"
+            }`}>
+              <Bike className={`text-xl transition-colors ${
+                isScrolled ? "text-white" : "text-falagro-blue"
+              }`} />
             </div>
-            <div>
-              <h1 className="text-xl font-poppins font-bold text-falagro-gray">Falagro</h1>
-              <p className="text-sm text-gray-600">Fahrradladen Gronau</p>
+            <div className="hidden sm:block">
+              <h1 className={`text-xl font-poppins font-bold transition-colors ${
+                isScrolled ? "text-falagro-gray" : "text-white"
+              }`}>
+                Falagro
+              </h1>
+              <p className={`text-sm transition-colors ${
+                isScrolled ? "text-gray-600" : "text-white/80"
+              }`}>
+                Fahrradladen Gronau
+              </p>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex space-x-8">
+          <nav className="hidden lg:flex items-center space-x-8" data-testid="desktop-nav">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-falagro-gray hover:text-falagro-blue transition-colors font-medium"
-                data-testid={`nav-${item.id}`}
+                className={`font-medium transition-all duration-200 hover:scale-105 ${
+                  isScrolled 
+                    ? "text-gray-700 hover:text-falagro-blue" 
+                    : "text-white hover:text-falagro-blue-light"
+                }`}
+                data-testid={`nav-item-${item.id}`}
               >
                 {item.label}
               </button>
             ))}
           </nav>
 
+          {/* Contact Info & Actions */}
+          <div className="hidden lg:flex items-center space-x-4">
+            <div className={`text-sm space-y-1 text-right ${
+              isScrolled ? "text-gray-600" : "text-white/90"
+            }`}>
+              <div className="flex items-center justify-end space-x-1">
+                <Phone className="h-3 w-3" />
+                <span>02562 1889817</span>
+              </div>
+              <div className="flex items-center justify-end space-x-1">
+                <MapPin className="h-3 w-3" />
+                <span>Gildehauser Str. 74</span>
+              </div>
+            </div>
+            <Button
+              onClick={() => scrollToSection("kontakt")}
+              className={`transition-all duration-200 ${
+                isScrolled 
+                  ? "bg-falagro-blue text-white hover:bg-falagro-blue-light" 
+                  : "bg-white text-falagro-blue hover:bg-gray-100"
+              }`}
+              data-testid="cta-button"
+            >
+              Termin vereinbaren
+            </Button>
+          </div>
+
           {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden text-falagro-gray hover:text-falagro-blue"
+          <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className={`lg:hidden p-2 rounded-lg transition-colors ${
+              isScrolled 
+                ? "text-gray-700 hover:bg-gray-100" 
+                : "text-white hover:bg-white/10"
+            }`}
             data-testid="mobile-menu-button"
           >
-            {isMenuOpen ? <X className="text-xl" /> : <Menu className="text-xl" />}
-          </Button>
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <nav className="lg:hidden pb-4" data-testid="mobile-menu">
-            <div className="flex flex-col space-y-3">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className="text-falagro-gray hover:text-falagro-blue transition-colors font-medium py-2 text-left"
-                  data-testid={`mobile-nav-${item.id}`}
+        <div 
+          className={`lg:hidden transition-all duration-300 overflow-hidden ${
+            isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          }`}
+          data-testid="mobile-nav"
+        >
+          <nav className="pb-6 pt-2">
+            <div className="bg-white/95 backdrop-blur-md rounded-2xl p-6 shadow-xl border border-gray-200">
+              <div className="space-y-4">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="block w-full text-left py-3 px-4 text-gray-700 font-medium hover:bg-falagro-blue/5 hover:text-falagro-blue rounded-lg transition-colors"
+                    data-testid={`mobile-nav-item-${item.id}`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              
+              <div className="mt-6 pt-6 border-t border-gray-200">
+                <div className="space-y-3">
+                  <a 
+                    href="tel:025621889817"
+                    className="flex items-center space-x-3 text-gray-600 hover:text-falagro-blue transition-colors"
+                  >
+                    <Phone className="h-4 w-4" />
+                    <span>02562 1889817</span>
+                  </a>
+                  <div className="flex items-center space-x-3 text-gray-600">
+                    <MapPin className="h-4 w-4" />
+                    <span>Gildehauser Str. 74, Gronau</span>
+                  </div>
+                </div>
+                <Button
+                  onClick={() => scrollToSection("kontakt")}
+                  className="w-full mt-4 bg-falagro-blue text-white hover:bg-falagro-blue-light"
                 >
-                  {item.label}
-                </button>
-              ))}
+                  Jetzt Termin vereinbaren
+                </Button>
+              </div>
             </div>
           </nav>
-        )}
+        </div>
       </div>
     </header>
   );
