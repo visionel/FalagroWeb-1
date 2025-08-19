@@ -32,10 +32,10 @@ export default function Header() {
   const navItems = [
     { id: "start", label: "Start" },
     { id: "uber-uns", label: "Über uns" },
-    { id: "konzepte", label: "Konzepte" },
-    { id: "vielfalt", label: "Vielfalt" },
-    { id: "marken", label: "Marken" },
+    { id: "konfigurator", label: "Bike-Finder" },
+    { id: "produkte", label: "Produkte" },
     { id: "service", label: "Service" },
+    { id: "community", label: "Community" },
     { id: "kontakt", label: "Kontakt" }
   ];
 
