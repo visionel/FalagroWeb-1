@@ -30,13 +30,14 @@ export default function Header() {
   };
 
   const navItems = [
-    { id: "start", label: "Start" },
-    { id: "uber-uns", label: "Über uns" },
-    { id: "konfigurator", label: "Bike-Finder" },
-    { id: "produkte", label: "Produkte" },
-    { id: "service", label: "Service" },
-    { id: "community", label: "Community" },
-    { id: "kontakt", label: "Kontakt" }
+    { id: "start", label: "Start", icon: "🏠" },
+    { id: "uber-uns", label: "Über uns", icon: "ℹ️" },
+    { id: "konfigurator", label: "Bike-Finder", icon: "🎯" },
+    { id: "produkte", label: "Fahrräder", icon: "🚲" },
+    { id: "zubehoer", label: "Zubehör", icon: "💼" },
+    { id: "service", label: "Service & Reparatur", icon: "⚙️" },
+    { id: "community", label: "Community", icon: "👥" },
+    { id: "kontakt", label: "Kontakt", icon: "📞" }
   ];
 
   return (
@@ -56,43 +57,48 @@ export default function Header() {
             className="flex items-center space-x-3 group"
             data-testid="header-logo"
           >
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ${
+            <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-105 ${
               isScrolled 
-                ? "bg-gradient-to-br from-falagro-blue to-falagro-blue-light" 
-                : "bg-white"
+                ? "bg-gradient-to-br from-falagro-blue via-blue-600 to-falagro-blue-light" 
+                : "bg-gradient-to-br from-white to-gray-100"
             }`}>
-              <Bike className={`text-xl transition-colors ${
-                isScrolled ? "text-white" : "text-falagro-blue"
-              }`} />
+              <div className="text-2xl font-bold">
+                {isScrolled ? "🚲" : "🚲"}
+              </div>
             </div>
             <div className="hidden sm:block">
-              <h1 className={`text-xl font-poppins font-bold transition-colors ${
+              <h1 className={`text-xl font-poppins font-extrabold transition-colors ${
                 isScrolled ? "text-falagro-gray" : "text-white"
               }`}>
-                Falagro
+                Falagro Bikes
               </h1>
-              <p className={`text-sm transition-colors ${
-                isScrolled ? "text-gray-600" : "text-white/80"
+              <p className={`text-sm font-medium transition-colors ${
+                isScrolled ? "text-blue-600" : "text-blue-200"
               }`}>
-                Fahrradladen Gronau
+                Gronau • Alles für optimales Fahrradvergnügen!
               </p>
             </div>
           </button>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8" data-testid="desktop-nav">
+          <nav className="hidden lg:flex items-center space-x-2" data-testid="desktop-nav">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`font-medium transition-all duration-200 hover:scale-105 ${
+                className={`group flex items-center gap-2 px-4 py-2 rounded-xl font-medium transition-all duration-300 hover:scale-105 ${
                   isScrolled 
-                    ? "text-gray-700 hover:text-falagro-blue" 
-                    : "text-white hover:text-falagro-blue-light"
+                    ? "text-gray-700 hover:bg-blue-50 hover:text-falagro-blue" 
+                    : "text-white hover:bg-white/10 hover:text-falagro-blue-light"
                 }`}
                 data-testid={`nav-item-${item.id}`}
               >
-                {item.label}
+                <span className="text-lg group-hover:scale-110 transition-transform duration-200">
+                  {item.icon}
+                </span>
+                <span className="text-sm font-semibold whitespace-nowrap">
+                  {item.label}
+                </span>
               </button>
             ))}
           </nav>

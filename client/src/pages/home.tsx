@@ -3,6 +3,7 @@ import HeroSection from "@/components/hero-section";
 import AboutSection from "@/components/about-section";
 import BikeConfigurator from "@/components/bike-configurator";
 import ModernProducts from "@/components/modern-products";
+import ZubehoerSection from "@/components/zubehoer-section";
 import ServicesGrid from "@/components/services-grid";
 import ServiceDetails from "@/components/service-details";
 import CommunitySection from "@/components/community-section";
@@ -20,6 +21,7 @@ export default function Home() {
         <AboutSection />
         <BikeConfigurator />
         <ModernProducts />
+        <ZubehoerSection />
         <ServicesGrid />
         <ServiceDetails />
         <CommunitySection />

@@ -29,12 +29,12 @@ export default function Footer() {
   ];
 
   const services = [
-    "Fahrradverkauf",
-    "Reparatur & Wartung", 
-    "E-Bike Service",
-    "Ergonomieberatung",
-    "Hol-/Bringservice",
-    "Leihräder"
+    "🚲 Fahrräder (auch gebraucht)",
+    "💼 Zubehör & Ausrüstung", 
+    "⚙️ Fahrradteile & Komponenten",
+    "🪛 Reparatur & Wartung",
+    "💬 Fachberatung vor Ort",
+    "🔧 E-Bike Spezial-Service"
   ];
 
   return (
@@ -44,12 +44,12 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-1">
             <div className="flex items-center space-x-3 mb-6" data-testid="footer-logo">
-              <div className="w-12 h-12 bg-gradient-to-br from-falagro-blue to-falagro-blue-light rounded-xl flex items-center justify-center shadow-lg">
-                <Bike className="text-white text-xl" />
+              <div className="w-14 h-14 bg-gradient-to-br from-falagro-blue via-blue-600 to-falagro-blue-light rounded-2xl flex items-center justify-center shadow-xl">
+                <div className="text-2xl">🚲</div>
               </div>
               <div>
-                <h3 className="text-xl font-poppins font-bold">Falagro</h3>
-                <p className="text-sm text-gray-400">Fahrradladen Gronau GmbH</p>
+                <h3 className="text-2xl font-poppins font-bold">Falagro Bikes</h3>
+                <p className="text-sm text-blue-300 font-medium">Gronau • Alles für optimales Fahrradvergnügen!</p>
               </div>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed mb-6" data-testid="footer-description">
@@ -127,42 +127,92 @@ export default function Footer() {
               </div>
               
               <div data-testid="footer-hours">
-                <div className="flex items-center space-x-2 mb-2">
-                  <Clock className="h-4 w-4 text-falagro-blue" />
-                  <span className="font-medium text-white">Öffnungszeiten</span>
+                <div className="flex items-center space-x-2 mb-4">
+                  <Clock className="h-5 w-5 text-falagro-blue" />
+                  <span className="font-semibold text-white text-lg">Öffnungszeiten</span>
                 </div>
-                <div className="ml-6 space-y-1">
-                  <div>Mo-Fr: 9:00 - 18:00</div>
-                  <div>Sa: 9:00 - 16:00</div>
-                  <div>So: Geschlossen</div>
+                <div className="bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-xl p-4 border border-blue-500/20">
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-300">Montag - Freitag</span>
+                      <span className="text-white font-semibold">9:00 - 18:00</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-300">Samstag</span>
+                      <span className="text-white font-semibold">9:00 - 16:00</span>
+                    </div>
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-300">Sonntag</span>
+                      <span className="text-red-300 font-semibold">Geschlossen</span>
+                    </div>
+                    <div className="pt-2 border-t border-blue-500/20">
+                      <span className="text-xs text-blue-300">📞 Notfall-Service: 24/7 verfügbar</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            {/* Social Media */}
+            {/* Social Media & Tagging */}
             <div className="mt-6">
-              <h5 className="text-sm font-medium text-white mb-3">Folgen Sie uns</h5>
+              <div className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-xl p-4 border border-purple-500/20 mb-4">
+                <h5 className="text-sm font-bold text-white mb-2 flex items-center gap-2">
+                  📸 Taggen Sie uns
+                </h5>
+                <p className="text-xs text-purple-200 mb-3">
+                  Teilen Sie Ihre Fahrrad-Erlebnisse mit @FalagroGronau
+                </p>
+                <div className="flex space-x-2">
+                  <a 
+                    href="#" 
+                    className="px-3 py-1 bg-gradient-to-r from-blue-600 to-blue-700 rounded-lg text-xs text-white hover:scale-105 transition-transform"
+                    data-testid="social-facebook"
+                  >
+                    📘 Facebook
+                  </a>
+                  <a 
+                    href="#" 
+                    className="px-3 py-1 bg-gradient-to-r from-pink-600 to-purple-600 rounded-lg text-xs text-white hover:scale-105 transition-transform"
+                    data-testid="social-instagram"
+                  >
+                    📷 Instagram
+                  </a>
+                  <a 
+                    href="https://g.page/r/CRQ7X4K9Z8zREBM/review" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1 bg-gradient-to-r from-green-600 to-blue-600 rounded-lg text-xs text-white hover:scale-105 transition-transform"
+                    data-testid="social-google"
+                  >
+                    ⭐ Google
+                  </a>
+                </div>
+              </div>
+              
+              <h5 className="text-sm font-medium text-white mb-3">Folgen & Bewerten</h5>
               <div className="flex space-x-3">
                 <a 
                   href="#" 
-                  className="w-9 h-9 bg-falagro-blue rounded-lg flex items-center justify-center hover:bg-falagro-blue-light transition-colors group"
-                  data-testid="social-facebook"
+                  className="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-blue-500/50"
+                  data-testid="social-facebook-icon"
                 >
-                  <SiFacebook className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                  <SiFacebook className="w-5 h-5" />
                 </a>
                 <a 
                   href="#" 
-                  className="w-9 h-9 bg-falagro-blue rounded-lg flex items-center justify-center hover:bg-falagro-blue-light transition-colors group"
-                  data-testid="social-instagram"
+                  className="w-10 h-10 bg-gradient-to-br from-pink-600 to-purple-600 rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-pink-500/50"
+                  data-testid="social-instagram-icon"
                 >
-                  <SiInstagram className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                  <SiInstagram className="w-5 h-5" />
                 </a>
                 <a 
-                  href="#" 
-                  className="w-9 h-9 bg-falagro-blue rounded-lg flex items-center justify-center hover:bg-falagro-blue-light transition-colors group"
-                  data-testid="social-google"
+                  href="https://g.page/r/CRQ7X4K9Z8zREBM/review" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-gradient-to-br from-green-600 to-blue-600 rounded-xl flex items-center justify-center hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-green-500/50"
+                  data-testid="social-google-icon"
                 >
-                  <SiGoogle className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                  <SiGoogle className="w-5 h-5" />
                 </a>
               </div>
             </div>
