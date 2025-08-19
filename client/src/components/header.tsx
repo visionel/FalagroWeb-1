@@ -86,27 +86,37 @@ export default function Header() {
           </button>
 
           {/* Desktop & Tablet Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 flex-1 justify-center max-w-[600px] overflow-hidden" data-testid="desktop-nav">
-            {navItems.map((item, index) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`group relative flex items-center gap-1 px-1 lg:px-2 py-2 rounded-lg lg:rounded-xl font-bold transition-all duration-300 hover:scale-105 min-w-0 flex-shrink-0 ${
-                  isScrolled 
-                    ? "text-white hover:bg-gradient-to-r hover:from-cyan-500/80 hover:to-purple-500/80 hover:shadow-md" 
-                    : "text-white hover:bg-gradient-to-r hover:from-yellow-500/80 hover:to-red-500/80 hover:shadow-md"
-                }`}
-                data-testid={`nav-item-${item.id}`}
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent rounded-lg lg:rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                <span className="text-sm lg:text-lg group-hover:scale-110 transition-all duration-300 flex-shrink-0">
-                  {item.icon}
-                </span>
-                <span className="text-xs lg:text-xs font-bold uppercase tracking-tight truncate relative z-10 max-w-[60px] lg:max-w-[100px]">
-                  {item.label}
-                </span>
-              </button>
-            ))}
+          <nav className="hidden md:flex items-center flex-1 justify-center max-w-[700px]" data-testid="desktop-nav">
+            <div className="relative nav-container w-full">
+              <div className="flex items-center space-x-1 overflow-x-auto scrollbar-hide nav-scroll pb-2 px-4" 
+                   style={{scrollbarWidth: 'none', msOverflowStyle: 'none'}}>
+                {navItems.map((item, index) => (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className={`group relative flex flex-col items-center gap-1 px-3 lg:px-4 py-2 rounded-xl font-bold transition-all duration-300 hover:scale-105 min-w-fit flex-shrink-0 ${
+                      isScrolled 
+                        ? "text-white hover:bg-gradient-to-r hover:from-cyan-500/80 hover:to-purple-500/80 hover:shadow-lg" 
+                        : "text-white hover:bg-gradient-to-r hover:from-yellow-500/80 hover:to-red-500/80 hover:shadow-lg"
+                    }`}
+                    data-testid={`nav-item-${item.id}`}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <span className="text-lg lg:text-xl group-hover:scale-125 transition-all duration-300 flex-shrink-0 drop-shadow-lg">
+                      {item.icon}
+                    </span>
+                    <span className="text-xs font-black uppercase tracking-wider whitespace-nowrap relative z-10 group-hover:text-yellow-200 transition-colors">
+                      {item.label}
+                    </span>
+                    <div className="absolute -bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-gradient-to-r from-cyan-400 to-purple-400 group-hover:w-full transition-all duration-300 rounded-full shadow-lg"></div>
+                  </button>
+                ))}
+              </div>
+              
+              {/* Scroll Indicators */}
+              <div className="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-black/30 to-transparent pointer-events-none rounded-l-xl"></div>
+              <div className="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-black/30 to-transparent pointer-events-none rounded-r-xl"></div>
+            </div>
           </nav>
 
           {/* Contact Info & Actions */}

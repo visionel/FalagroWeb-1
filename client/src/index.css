@@ -56,6 +56,58 @@
   --spacing: 0.25rem;
 }
 
+/* Scrollbar Styles für Navigation */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth scrolling für Navigation */
+.nav-scroll {
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.nav-scroll button {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Touch-friendly scrolling */
+@media (hover: none) and (pointer: coarse) {
+  .nav-scroll {
+    scroll-padding: 20px;
+  }
+}
+
+/* Gradient overlays für scroll indicators */
+.nav-container::before,
+.nav-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.nav-container::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.1), transparent);
+}
+
+.nav-container::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.1), transparent);
+}
+
 .dark {
   --background: hsl(0 0% 0%);
   --foreground: hsl(200 6.6667% 91.1765%);
