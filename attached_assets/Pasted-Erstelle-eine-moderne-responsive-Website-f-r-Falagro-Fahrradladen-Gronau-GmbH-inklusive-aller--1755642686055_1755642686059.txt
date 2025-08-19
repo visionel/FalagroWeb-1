@@ -1,0 +1,50 @@
+Erstelle eine moderne, responsive Website für „Falagro – Fahrradladen Gronau GmbH“, inklusive aller aktuellen Inhalte und Bilder von der bisherigen Seite.
+
+### 1. Struktur & Design
+- HTML5 + CSS3 (mobile-first, responsive)
+- Klar, freundlich, hochwertig – farblich in Blau, Grau, Weiß
+- Header mit Logo-Platzhalter (SVG oder PNG), Menü: Start, Über uns, Konzepte, Vielfalt, Marken, Kompetenz, Kinder, Service, Kontakt
+- Footer mit Impressum, Datenschutz, Copyright („© 2023 by Falagro“), evtl. Social Icons
+
+### 2. Inhalte (exakt übernommen)
+- **Adresse & Kontakt**:  
+  Gildehauser Str. 74, 48599 Gronau  
+  Tel.: 02562 1889817 (oder 0 25 62 1 88 98 17)  
+  E-Mail: falagro@web.de :contentReference[oaicite:1]{index=1}
+- **Leitbild-Sätze**:
+  - „Wir verstehen, was Sie wirklich brauchen!“ – kompetenter Service mit "state of the art" Bikes :contentReference[oaicite:2]{index=2}
+  - „Liebe zum Rad“ mit dem Zitat von Michael Dücker (Zweiradmechanik-Meister): hochwertige, auf Vertrauen basierende Beratung :contentReference[oaicite:3]{index=3}
+- **Abschnitte**:
+  - **Konzepte**: Bikes für Sport, Reisen, Alltag; Betreuung durch Werkstatt, Updates & Reparaturen :contentReference[oaicite:4]{index=4}
+  - **Vielfalt**: Mountain-, Cross-, City-, Fitness- & Rennräder; Bosch- & Panasonic-Antriebe :contentReference[oaicite:5]{index=5}
+  - **Marken**: Bergamont, trenoli; technisches & stilvolles Sortiment :contentReference[oaicite:6]{index=6}
+  - **Kompetenz**: Kettler, Hercules, Sensa; Zubehör & Bekleidung („All Inklusive“) :contentReference[oaicite:7]{index=7}
+  - **Kinder**: Laufräder bis Jugendräder, sichere Helme & Lichtsysteme – Verantwortung für kleine Verkehrsteilnehmer :contentReference[oaicite:8]{index=8}
+  - **Zeit nehmen**: Einladung auf eine Tasse Kaffee, umfassende Beratung :contentReference[oaicite:9]{index=9}
+  - **Über Uns**: Gegründet 2018, Leitung durch Michael Dücker (Meister & Betriebswirt HWO), Nahversorgungszentrum-Konzept :contentReference[oaicite:10]{index=10}
+- **Weiteres Serviceangebot**:
+  - Showroom (neu & gebraucht), Leihräder, geführte Touren, Hol-/Bringservice, Vor-Ort Service, Versender-Bike Reparatur, Ergonomieberatung, Schlauchautomat, Inzahlungnahme, Bikeomat, E-Bike Diagnosen :contentReference[oaicite:11]{index=11}
+
+### 3. Funktionen & Technik
+- Sticky Header mit responsive Burger-Menü
+- Galerie-Slider mit den bereitgestellten Bildern (siehe oben)
+- Kontaktformular (Name, E-Mail, Nachricht) mit Validation
+- Google Maps eingebunden via iframe zur Adresse
+- Animierte Buttons wie „Jetzt Termin sichern“
+- Section-Anker (z. B. `#kinder`) für smooth scrolling
+- Minimaler JavaScript-Einsatz – nur Navigation & Formularverarbeitung
+- Verlinkungen: Impressum & Datenschutzerklärung (Text im Footer)
+
+### 4. Struktur der Projektdateien
+- `index.html`
+- `styles.css`
+- `script.js` (optional)
+- `assets/logo.png` (Platzhalter)
+- `assets/*.jpg/png` für die Bilder (z. B. bike, kind, Logo etc.)
+
+### 5. Typografie & Ressourcen
+- Verwende Google Fonts wie „Poppins“ oder „Roboto“
+- Kein Framework – eigene Styles
+- Bereite CSS-Variablen für Primärfarben (Blau, Weiß, Grau)
+
+Bitte gib den vollständigen Code (HTML, CSS und ggf. JS) aus, damit ich ihn direkt in Replit einfügen und visuell testen kann.
